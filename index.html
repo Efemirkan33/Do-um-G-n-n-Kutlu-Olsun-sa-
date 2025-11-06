@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doğum Günü Pastası</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .birthday-banner{
+            position: absolute;
+            top: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            max-width:700px;
+            padding:12px 24px;
+            text-align:center;
+            background:linear-gradient(135deg, #2193b0, #6dd5ed);
+            border-radius:12px;
+            box-shadow:0 8px 24px rgba(0,0,0,0.15);
+            color: #fff;
+        }
+        .birthday-banner h1{ margin:0 0 4px; font-size:1.6rem; }
+        .birthday-banner p{ margin:0; font-size:0.95rem; color: #f0f8ff; }
+
+        /* Pasta Konteyneri */
+        .cake-scene {
+            text-align: center;
+            width: 360px;
+        }
+
+        .cake {
+            position: relative;
+            width: 260px;
+            height: 220px;
+            margin: 20px auto 0;
+            cursor: pointer;
+        }
+
+        /* Katmanlar */
+        .layer {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 220px;
+            border-radius: 12px;
+            border: 3px solid rgba(0,0,0,0.12);
+            box-sizing: border-box;
+        }
+
+        .layer-bottom {
+            bottom: 0;
+            height: 70px;
+            background: linear-gradient(#f6c1c1, #f08a8a);
+        }
+
+        .layer-middle {
+            bottom: 60px;
+            height: 60px;
+            width: 200px;
+            background: linear-gradient(#ffd6a5, #ffb86b);
+        }
+
+        .layer-top {
+            bottom: 110px;
+            height: 48px;
+            width: 180px;
+            background: linear-gradient(#c1e1ff, #89c3ff);
+        }
+
+        /* Icing (üst kaplama) */
+        .icing {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 146px;
+            width: 190px;
+            height: 38px;
+            background: #fff;
+            border-radius: 50% 50% 30% 30% / 60% 60% 40% 40%;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Üst yazı (İsa) */
+        .top-text {
+            font-weight: 700;
+            color: #333;
+            font-size: 22px;
+            letter-spacing: 1px;
+            text-shadow: 0 1px 0 #fff;
+        }
+
+        /* Mum */
+        .candle {
+            position: absolute;
+            width: 10px;
+            height: 40px;
+            background: #ff6b6b;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 3px 3px 0 0;
+            z-index: 8;
+        }
+
+        .flame {
+            position: absolute;
+            width: 12px;
+            height: 14px;
+            background: radial-gradient(circle at 35% 30%, #fff 0 10%, #ffd54a 12%, #ff8f00 60%);
+            border-radius: 50% 50% 40% 40%;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            filter: drop-shadow(0 2px 2px rgba(0,0,0,0.2));
+            animation: flicker 0.45s infinite alternate;
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1); opacity:1; }
+            50% { transform: translateX(-50%) scale(1.08); opacity:0.85; }
+            100% { transform: translateX(-50%) scale(1); opacity:1; }
+        }
+
+        /* Süslemeler (sprinkles) */
+        .sprinkle {
+            position: absolute;
+            width: 6px;
+            height: 10px;
+            border-radius: 3px;
+            background: #ff4d6d;
+            transform: rotate(20deg);
+            z-index:6;
+            box-shadow: 0 1px 1px rgba(0,0,0,0.2);
+        }
+        .s1 { bottom: 150px; left: 45%; background:#ff6b6b; }
+        .s2 { bottom: 142px; left: 53%; background:#ffd166; transform: rotate(-20deg); }
+        .s3 { bottom: 148px; left: 60%; background:#6bc4ff; transform: rotate(10deg); }
+        .s4 { bottom: 138px; left: 38%; background:#b29cff; transform: rotate(-45deg); }
+        .s5 { bottom: 130px; left: 50%; background:#7bed9f; transform: rotate(30deg); }
+
+        /* Konfeti */
+        .confetti {
+            position: fixed;
+            top: -10px;
+            width: 10px;
+            height: 10px;
+            opacity: 0.95;
+            transform-origin: 50% 50%;
+            animation: fall 3s linear forwards;
+            border-radius: 2px;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Küçük açıklama */
+        .hint {
+            margin-top: 14px;
+            font-size: 0.9rem;
+            color: #fff;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="birthday-banner">
+        <h1>Doğum Günün Kutlu Olsun
+            İyiki Doğdun!</h1>
+        <p> 🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉</p>
+    </div>
+
+    <div class="cake-scene">
+        <div class="cake" onclick="party()">
+            <div class="layer layer-bottom"></div>
+            <div class="layer layer-middle"></div>
+            <div class="layer layer-top"></div>
+
+            <div class="icing">
+                <div class="top-text">İsa</div>
+            </div>
+
+            <div class="candle" style="left: 50%;"></div>
+            <div class="candle" style="left: 40%; height:34px; background:#ffd166;"></div>
+            <div class="candle" style="left: 60%; height:38px; background:#9b59b6;"></div>
+
+            <!-- Mum alevleri (her mum için bir tane) -->
+            <div class="flame" style="left:50%; top:-18px; animation-duration:0.48s;"></div>
+            <div class="flame" style="left:40%; top:18px; animation-duration:0.52s;"></div>
+            <div class="flame" style="left:60%; top:14px; animation-duration:0.46s;"></div>
+
+            <!-- Sprinkles -->
+            <div class="sprinkle s1"></div>
+            <div class="sprinkle s2"></div>
+            <div class="sprinkle s3"></div>
+            <div class="sprinkle s4"></div>
+            <div class="sprinkle s5"></div>
+        </div>
+
+        <div class="hint">Pastaya tıkla -> Konfeti</div>
+    </div>
+
+    <script>
+        function party() {
+            for (let i = 0; i < 80; i++) createConfetti();
+        }
+
+        function createConfetti() {
+            const confetti = document.createElement('div');
+            const colors = ['#f44336', '#e91e63', '#9c27b0', '#673ab7', '#3f51b5', '#2196f3', '#ffeb3b', '#ff9800', '#4caf50'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            confetti.className = 'confetti';
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.background = color;
+            confetti.style.width = (6 + Math.random() * 8) + 'px';
+            confetti.style.height = (6 + Math.random() * 10) + 'px';
+            confetti.style.borderRadius = (Math.random() > 0.5 ? '50%' : '2px');
+            confetti.style.animationDuration = (2 + Math.random() * 2) + 's';
+            confetti.style.transform = 'rotate(' + (Math.random()*360) + 'deg)';
+
+            document.body.appendChild(confetti);
+            confetti.addEventListener('animationend', () => confetti.remove());
+        }
+    </script>
+</body>
+</html>
